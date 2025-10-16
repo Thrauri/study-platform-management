@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.ynu.mapper.SysUserMapper">
+    <select id="selectUserWithRolesAndPermissionByUsername" resultMap="userWithRoles">
+        SELECT u.id, u.username, u.password, u.nick_name, u.avatar_url, r.id AS role_id, r.role_name,
+               p.id AS permission_id, p.permission_name
+        FROM sys_user u
+        LEFT JOIN user_role ur ON u.id = ur.sys_user_id
+        LEFT JOIN role r ON ur.role_id = r.id
+        LEFT JOIN role_permission rp ON r.id = rp.role_id
+        LEFT JOIN permission p ON rp.permission_id = p.id
+        WHERE u.username = #{username} AND u.is_deleted = 0 AND r.is_deleted = 0 AND p.is_deleted = 0
+    </select>
+
+    <resultMap id="userWithRoles" type="com.ynu.model.entity.SysUser">
+        <id column="id" property="id"/>
+        <result property="username" column="username"/>
+        <result property="password" column="password"/>
+        <result property="nickName" column="nick_name"/>
+        <result property="avatarUrl" column="avatar_url"/>
+
+        <collection property="roles" ofType="com.ynu.model.entity.Role">
+            <id property="id" column="role_id"/>
+            <result property="roleName" column="role_name"/>
+        </collection>
+
+        <!-- 关联查询权限 -->
+        <collection property="permissions" ofType="com.ynu.model.entity.Permission">
+            <id property="id" column="permission_id"/>
+            <result property="permissionName" column="permission_name"/>
+        </collection>
+    </resultMap>
+</mapper>

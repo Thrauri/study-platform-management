@@ -1,0 +1,24 @@
+services:
+  mysql:
+    image: mysql
+    ports:
+      - "3306:3306"
+    environment:
+       MYSQL_ROOT_PASSWORD: Nqc20040123
+    volumes:
+      - ./data/mysql:/var/lib/mysql
+    networks:
+      - springboot-template
+
+  redis:
+    image: redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - ./data/redis:/data
+    networks:
+      - springboot-template
+
+networks:
+  springboot-template:
+    driver: bridge

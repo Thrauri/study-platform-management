@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ynu.mapper.DiscussionThreadMapper">
+
+
+    <select id="getCourseThread" resultType="com.ynu.model.vo.DiscussionThreadVO">
+        SELECT dt.*, user.username AS username
+        FROM discussion_thread dt
+                 LEFT JOIN user on dt.user_id = user.id
+        WHERE dt.course_id = #{courseId}
+          AND dt.thread_type_code = '1'
+          AND dt.is_deleted = 0
+        ORDER BY dt.create_time ASC
+            LIMIT #{page}, #{size}
+    </select>
+
+    <select id="getMyThread" resultType="com.ynu.model.vo.DiscussionThreadVO">
+        SELECT dt.*, user.username AS username
+        FROM discussion_thread dt
+                 LEFT JOIN user on dt.user_id = user.id
+        WHERE dt.user_id = #{userId}
+          AND dt.is_deleted = 0
+          AND dt.thread_type_code = '1'
+        ORDER BY dt.create_time ASC
+            LIMIT #{page}, #{size}
+    </select>
+
+</mapper>

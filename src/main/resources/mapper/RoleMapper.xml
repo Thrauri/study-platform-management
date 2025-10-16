@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.ynu.mapper.RoleMapper">
+    <select id="getInfoById"  resultType="com.ynu.model.entity.Permission">
+    SELECT p.*
+    FROM permission p
+    INNER JOIN role_permission rp ON p.id = rp.permission_id
+    WHERE rp.role_id = #{roleId}
+    AND p.is_deleted = 0
+    </select>
+    <select id="selectByRoleIds" parameterType="java.util.List" resultType="java.lang.Long">
+        SELECT sys_user_id
+        FROM user_role
+        WHERE role_id IN <foreach item="role_id" collection="list" open="(" separator="," close=")">
+        #{role_id}
+    </foreach>
+    </select>
+</mapper>

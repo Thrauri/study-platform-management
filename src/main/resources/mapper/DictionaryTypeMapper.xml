@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ynu.mapper.DictionaryTypeMapper">
+
+    <select id="findDictItemByCode" resultMap="TypeWithItems" parameterType="String">
+        SELECT
+            dt.id AS dt_id,
+            dt.type_code,
+            dt.type_name,
+            dt.description,
+            di.id AS item_id,
+            di.item_code,
+            di.item_name,
+            di.parent_item_id,
+            di.sort_order,
+            di.create_time,
+            di.update_time,
+            di.is_enabled,
+            di.is_deleted
+        FROM
+            dictionary_type dt
+                LEFT JOIN dictionary_item di ON dt.id = di.dict_type_id
+        WHERE
+            dt.type_code = #{typeCode}
+          AND dt.is_deleted = 0
+          AND di.is_deleted = 0
+          AND di.is_enabled = 1
+    </select>
+    <select id="selectPage" resultType="com.ynu.model.entity.DictionaryType">
+        SELECT dt.*, di.*
+        FROM dictionary_type dt
+        LEFT JOIN dictionary_item di ON dt.id = di.dict_type_id
+        <where>
+            <if test="typeName != null">
+                AND dt.type_name = #{typeName}
+            </if>
+        </where>
+        <if test="orderBy != null">
+            ORDER BY ${orderBy}
+        </if>
+        LIMIT #{page.offset}, #{page.size}
+    </select>
+    <resultMap id="DictionaryTypeResultMap" type="com.ynu.model.entity.DictionaryType">
+        <id property="id" column="id"/>
+        <result property="typeName" column="type_name"/>
+        <result property="isDeleted" column="id_deleted"/>
+        <collection property="dictionaryItems" ofType="com.ynu.model.entity.DictionaryItem">
+            <id property="id" column="item_id"/>
+            <result property="dictTypeId" column="dict_type_id"/>
+            <result property="itemCode" column="item_code"/>
+            <result property="itemName" column="item_name"/>
+            <result property="isDeleted" column="item_is_deleted"/>
+        </collection>
+    </resultMap>
+
+    <select id="selectAll" resultMap="DictionaryTypeResultMap">
+        SELECT dt.id, dt.type_name, dt.is_deleted,
+        di.id AS item_id, di.dict_type_id, di.item_code, di.item_name, di.is_deleted AS item_is_deleted
+        FROM dictionary_type dt
+        LEFT JOIN dictionary_item di ON dt.id = di.dict_type_id AND di.is_deleted = 0
+        WHERE dt.is_deleted = 0
+    </select>
+
+    <resultMap id="TypeWithItems" type="com.ynu.model.entity.DictionaryType">
+        <id property="id" column="dt_id"/>
+        <result property="typeCode" column="type_code"/>
+        <result property="typeName" column="type_name"/>
+        <result property="description" column="description"/>
+
+        <collection property="dictionaryItems" ofType="com.ynu.model.entity.DictionaryItem">
+            <!-- colum对应查询结果的列名，而property对应实体属性           -->
+            <id property="id" column="item_id"/>
+            <result property="itemCode" column="item_code"/>
+            <result property="itemName" column="item_name"/>
+            <result property="parentItemId" column="parent_item_id"/>
+            <result property="sortOrder" column="sort_order"/>
+            <result property="createTime" column="create_time"/>
+            <result property="updateTime" column="update_time"/>
+            <result property="isEnabled" column="is_enabled"/>
+            <result property="isDeleted" column="is_deleted"/>
+        </collection>
+    </resultMap>
+</mapper>

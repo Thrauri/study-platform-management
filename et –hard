@@ -1,0 +1,8 @@
+[33md0809c5[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mmain[m[33m, [m[1;31morigin/main[m[33m, [m[1;31morigin/HEAD[m[33m)[m HEAD@{0}: rebase (finish): returning to refs/heads/main
+[33md0809c5[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mmain[m[33m, [m[1;31morigin/main[m[33m, [m[1;31morigin/HEAD[m[33m)[m HEAD@{1}: rebase (start): checkout origin/main
+[33m8206378[m HEAD@{2}: commit (merge): Merge remote-tracking branch 'origin/main'
+[33m3fe6619[m HEAD@{3}: commit (amend): Merge remote-tracking branch 'origin/main'
+[33m9ea0419[m HEAD@{4}: commit (merge): Merge remote-tracking branch 'origin/main'
+[33m9c68539[m HEAD@{5}: commit (amend): 修复bug
+[33mb9a5427[m HEAD@{6}: merge origin/main: Fast-forward
+[33md25fcbd[m HEAD@{7}: clone: from https://gitee.com/nongquan-chun/study-platform-management.git
